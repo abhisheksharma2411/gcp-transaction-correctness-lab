@@ -20,6 +20,7 @@ Part of **Production Systems on Google Cloud**.
 | [`outbox-inbox-replay`](modules/outbox-inbox-replay) | 17 — Transactional Outbox, Inbox, and Replay | An event-lineage verifier audits the chain from business change to consumer effect and reports what it is missing |
 | [`dispute-deadline-workflow`](modules/dispute-deadline-workflow) | 21 — Chargebacks Are Deadline Systems | A versioned deadline and evidence-manifest engine with deterministic replay, where the deadline is a supplied parameter rather than an assumed constant |
 | [`pooled-account-subledger`](modules/pooled-account-subledger) | 25 — Whose Money Is in the Pooled Account? | A per-bank, per-owner daily three-way reconciliation names every planted break, and a sum-only check misses an offsetting pair |
+| [`iso20022-lossless-mapping`](modules/iso20022-lossless-mapping) | 29 — ISO 20022 Without Losing the Data | Every element of an ISO 20022 message either arrives intact in the mapped form or is recorded as lost, by kind, with the original kept; losing a must-carry element rejects the message, and a resubmission after a fix is judged again |
 
 Further modules are added as their articles are written. Each module is
 self-contained and exposes the same entry point:

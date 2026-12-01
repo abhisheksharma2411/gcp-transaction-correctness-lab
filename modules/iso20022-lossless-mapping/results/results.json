@@ -1,0 +1,672 @@
+{
+  "label": "Simulated result",
+  "seed": 2911,
+  "corpusSize": 500,
+  "scenarios": [
+    {
+      "scenario": "LEGACY",
+      "title": "ISO 20022 to the MT103-shaped legacy target",
+      "messages": 500,
+      "messagesWithTextLoss": 378,
+      "messagesWithAnyLoss": 490,
+      "textLossInstances": 859,
+      "structureLossInstances": 3872,
+      "byKind": {
+        "PRESERVED": 9389,
+        "FOLDED": 3872,
+        "TRUNCATED": 173,
+        "ALTERED": 81,
+        "DROPPED": 605
+      },
+      "byElement": {
+        "Cdtr/Nm": 37,
+        "Cdtr/PstlAdr/AdrLine": 7,
+        "Cdtr/PstlAdr/Ctry": 18,
+        "Cdtr/PstlAdr/PstCd": 18,
+        "Cdtr/PstlAdr/TwnNm": 18,
+        "Dbtr/Id/OrgId/LEI": 77,
+        "Dbtr/Nm": 44,
+        "Dbtr/PstlAdr/AdrLine": 12,
+        "Dbtr/PstlAdr/Ctry": 33,
+        "Dbtr/PstlAdr/PstCd": 33,
+        "Dbtr/PstlAdr/TwnNm": 33,
+        "PmtId/EndToEndId": 86,
+        "PmtId/InstrId": 81,
+        "RmtInf/Strd/RfrdDocAmt/DuePyblAmt": 55,
+        "RmtInf/Strd/RfrdDocAmt/DuePyblAmt/@Ccy": 55,
+        "RmtInf/Strd/RfrdDocInf/Nb": 55,
+        "RmtInf/Ustrd": 68,
+        "UltmtCdtr/Nm": 56,
+        "UltmtDbtr/Nm": 73
+      },
+      "detectors": [
+        {
+          "detector": "SCHEMA_VALID",
+          "lossesNamed": 0,
+          "messagesWithLossFlagged": 0,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "PLUS_MARKER",
+          "lossesNamed": 579,
+          "messagesWithLossFlagged": 254,
+          "falseAlarms": 6
+        },
+        {
+          "detector": "SELF_REPORT",
+          "lossesNamed": 0,
+          "messagesWithLossFlagged": 378,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "WIDTH_PRECHECK",
+          "lossesNamed": 343,
+          "messagesWithLossFlagged": 207,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "ROUND_TRIP",
+          "lossesNamed": 859,
+          "messagesWithLossFlagged": 378,
+          "falseAlarms": 0
+        }
+      ],
+      "policies": [
+        {
+          "policy": "STRICT",
+          "outcomes": {
+            "ACCEPT": 10,
+            "ACCEPT_WITH_RECORD": 244,
+            "REJECT": 246
+          },
+          "silentLossInstances": 0,
+          "acceptedMessagesWithSilentLoss": 0
+        },
+        {
+          "policy": "LENIENT",
+          "outcomes": {
+            "ACCEPT": 10,
+            "ACCEPT_WITH_RECORD": 404,
+            "REJECT": 86
+          },
+          "silentLossInstances": 0,
+          "acceptedMessagesWithSilentLoss": 0
+        },
+        {
+          "policy": "CODE_ONLY",
+          "outcomes": {
+            "ACCEPT": 207,
+            "ACCEPT_WITH_RECORD": 0,
+            "REJECT": 293
+          },
+          "silentLossInstances": 93,
+          "acceptedMessagesWithSilentLoss": 85
+        }
+      ],
+      "selfReportCodes": {
+        "TRAK": 85,
+        "TRFR": 157,
+        "TRNR": 136,
+        "TROK": 122
+      },
+      "oracle": {
+        "judgedValues": 9773,
+        "lostJudged": 703,
+        "agreeingMessages": 500,
+        "minLength": 6
+      }
+    },
+    {
+      "scenario": "CORE",
+      "title": "ISO 20022 to a flattened internal payments table",
+      "messages": 500,
+      "messagesWithTextLoss": 229,
+      "messagesWithAnyLoss": 480,
+      "textLossInstances": 408,
+      "structureLossInstances": 4049,
+      "byKind": {
+        "PRESERVED": 9663,
+        "FOLDED": 4049,
+        "TRUNCATED": 141,
+        "ALTERED": 0,
+        "DROPPED": 267
+      },
+      "byElement": {
+        "Cdtr/Nm": 25,
+        "Dbtr/Nm": 45,
+        "RmtInf/Strd/RfrdDocAmt/DuePyblAmt": 52,
+        "RmtInf/Strd/RfrdDocAmt/DuePyblAmt/@Ccy": 52,
+        "RmtInf/Strd/RfrdDocInf/Nb": 37,
+        "RmtInf/Ustrd": 68,
+        "UltmtCdtr/Nm": 56,
+        "UltmtDbtr/Nm": 73
+      },
+      "detectors": [
+        {
+          "detector": "SCHEMA_VALID",
+          "lossesNamed": 0,
+          "messagesWithLossFlagged": 0,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "PLUS_MARKER",
+          "lossesNamed": 0,
+          "messagesWithLossFlagged": 0,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "SELF_REPORT",
+          "lossesNamed": 0,
+          "messagesWithLossFlagged": 0,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "WIDTH_PRECHECK",
+          "lossesNamed": 246,
+          "messagesWithLossFlagged": 121,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "ROUND_TRIP",
+          "lossesNamed": 408,
+          "messagesWithLossFlagged": 229,
+          "falseAlarms": 0
+        }
+      ],
+      "policies": [
+        {
+          "policy": "STRICT",
+          "outcomes": {
+            "ACCEPT": 20,
+            "ACCEPT_WITH_RECORD": 301,
+            "REJECT": 179
+          },
+          "silentLossInstances": 0,
+          "acceptedMessagesWithSilentLoss": 0
+        },
+        {
+          "policy": "LENIENT",
+          "outcomes": {
+            "ACCEPT": 20,
+            "ACCEPT_WITH_RECORD": 410,
+            "REJECT": 70
+          },
+          "silentLossInstances": 0,
+          "acceptedMessagesWithSilentLoss": 0
+        },
+        {
+          "policy": "CODE_ONLY",
+          "outcomes": {
+            "ACCEPT": 500,
+            "ACCEPT_WITH_RECORD": 0,
+            "REJECT": 0
+          },
+          "silentLossInstances": 408,
+          "acceptedMessagesWithSilentLoss": 229
+        }
+      ],
+      "selfReportCodes": {
+        "none": 500
+      },
+      "oracle": {
+        "judgedValues": 9773,
+        "lostJudged": 356,
+        "agreeingMessages": 500,
+        "minLength": 6
+      }
+    },
+    {
+      "scenario": "LEGACY_DEFECT",
+      "title": "Legacy target, with a mapper that reads only the first remittance line",
+      "messages": 500,
+      "messagesWithTextLoss": 384,
+      "messagesWithAnyLoss": 490,
+      "textLossInstances": 831,
+      "structureLossInstances": 3980,
+      "byKind": {
+        "PRESERVED": 9309,
+        "FOLDED": 3980,
+        "TRUNCATED": 174,
+        "ALTERED": 81,
+        "DROPPED": 576
+      },
+      "byElement": {
+        "Cdtr/Nm": 37,
+        "Cdtr/PstlAdr/AdrLine": 7,
+        "Cdtr/PstlAdr/Ctry": 18,
+        "Cdtr/PstlAdr/PstCd": 18,
+        "Cdtr/PstlAdr/TwnNm": 18,
+        "Dbtr/Id/OrgId/LEI": 77,
+        "Dbtr/Nm": 44,
+        "Dbtr/PstlAdr/AdrLine": 12,
+        "Dbtr/PstlAdr/Ctry": 33,
+        "Dbtr/PstlAdr/PstCd": 33,
+        "Dbtr/PstlAdr/TwnNm": 33,
+        "PmtId/EndToEndId": 86,
+        "PmtId/InstrId": 81,
+        "RmtInf/Strd/RfrdDocAmt/DuePyblAmt": 19,
+        "RmtInf/Strd/RfrdDocAmt/DuePyblAmt/@Ccy": 19,
+        "RmtInf/Strd/RfrdDocInf/Nb": 19,
+        "RmtInf/Ustrd": 148,
+        "UltmtCdtr/Nm": 56,
+        "UltmtDbtr/Nm": 73
+      },
+      "detectors": [
+        {
+          "detector": "SCHEMA_VALID",
+          "lossesNamed": 0,
+          "messagesWithLossFlagged": 0,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "PLUS_MARKER",
+          "lossesNamed": 410,
+          "messagesWithLossFlagged": 214,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "SELF_REPORT",
+          "lossesNamed": 0,
+          "messagesWithLossFlagged": 361,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "WIDTH_PRECHECK",
+          "lossesNamed": 310,
+          "messagesWithLossFlagged": 207,
+          "falseAlarms": 0
+        },
+        {
+          "detector": "ROUND_TRIP",
+          "lossesNamed": 831,
+          "messagesWithLossFlagged": 384,
+          "falseAlarms": 0
+        }
+      ],
+      "policies": [
+        {
+          "policy": "STRICT",
+          "outcomes": {
+            "ACCEPT": 10,
+            "ACCEPT_WITH_RECORD": 244,
+            "REJECT": 246
+          },
+          "silentLossInstances": 0,
+          "acceptedMessagesWithSilentLoss": 0
+        },
+        {
+          "policy": "LENIENT",
+          "outcomes": {
+            "ACCEPT": 10,
+            "ACCEPT_WITH_RECORD": 404,
+            "REJECT": 86
+          },
+          "silentLossInstances": 0,
+          "acceptedMessagesWithSilentLoss": 0
+        },
+        {
+          "policy": "CODE_ONLY",
+          "outcomes": {
+            "ACCEPT": 238,
+            "ACCEPT_WITH_RECORD": 0,
+            "REJECT": 262
+          },
+          "silentLossInstances": 180,
+          "acceptedMessagesWithSilentLoss": 122
+        }
+      ],
+      "selfReportCodes": {
+        "TRAK": 99,
+        "TRFR": 157,
+        "TRNR": 105,
+        "TROK": 139
+      },
+      "oracle": {
+        "judgedValues": 9773,
+        "lostJudged": 711,
+        "agreeingMessages": 500,
+        "minLength": 6
+      }
+    }
+  ],
+  "trokWithTextLoss": {
+    "LEGACY": 0,
+    "CORE": 0,
+    "LEGACY_DEFECT": 23
+  },
+  "features": [
+    {
+      "feature": "LONG_E2E",
+      "LEGACY_messages": 86,
+      "LEGACY_withTextLoss": 86,
+      "CORE_messages": 86,
+      "CORE_withTextLoss": 38
+    },
+    {
+      "feature": "LONG_INSTR",
+      "LEGACY_messages": 81,
+      "LEGACY_withTextLoss": 81,
+      "CORE_messages": 81,
+      "CORE_withTextLoss": 33
+    },
+    {
+      "feature": "LONG_NAME",
+      "LEGACY_messages": 70,
+      "LEGACY_withTextLoss": 70,
+      "CORE_messages": 70,
+      "CORE_withTextLoss": 70
+    },
+    {
+      "feature": "NON_LATIN",
+      "LEGACY_messages": 81,
+      "LEGACY_withTextLoss": 81,
+      "CORE_messages": 81,
+      "CORE_withTextLoss": 35
+    },
+    {
+      "feature": "ULTIMATE_DEBTOR",
+      "LEGACY_messages": 73,
+      "LEGACY_withTextLoss": 73,
+      "CORE_messages": 73,
+      "CORE_withTextLoss": 73
+    },
+    {
+      "feature": "ULTIMATE_CREDITOR",
+      "LEGACY_messages": 56,
+      "LEGACY_withTextLoss": 56,
+      "CORE_messages": 56,
+      "CORE_withTextLoss": 56
+    },
+    {
+      "feature": "LEI",
+      "LEGACY_messages": 77,
+      "LEGACY_withTextLoss": 77,
+      "CORE_messages": 77,
+      "CORE_withTextLoss": 29
+    },
+    {
+      "feature": "LONG_REMITTANCE",
+      "LEGACY_messages": 66,
+      "LEGACY_withTextLoss": 66,
+      "CORE_messages": 66,
+      "CORE_withTextLoss": 66
+    },
+    {
+      "feature": "STRUCTURED_REMITTANCE",
+      "LEGACY_messages": 73,
+      "LEGACY_withTextLoss": 59,
+      "CORE_messages": 73,
+      "CORE_withTextLoss": 43
+    },
+    {
+      "feature": "TRAILING_PLUS",
+      "LEGACY_messages": 16,
+      "LEGACY_withTextLoss": 10,
+      "CORE_messages": 16,
+      "CORE_withTextLoss": 5
+    }
+  ],
+  "rehydration": {
+    "target": "LEGACY",
+    "policy": "LENIENT",
+    "needed": 56,
+    "recoveredExactly": 56,
+    "storedOriginals": 500
+  },
+  "worked": [
+    {
+      "target": "LEGACY",
+      "rendered": ":MSG_REF:SYN-20270213-042\n:CREATED:2027-02-13T09:30:00\n:TX_COUNT:1\n:SETTLEMENT:INDA\n:SENDER_REF:SI-20270213-042\n:END_TO_END:SYN-E2E-INV-202+\n:UETR:6f1c2a9e-3b7d-4c2e-9a51-0d4e8b7c2f10\n:VALUE_DATE:2027-02-13\n:CURRENCY:EUR\n:AMOUNT:48250.00\n:CHARGES:SHAR\n:ORDERING_ACCOUNT:SYNACCTQ7M2K4P9\n:ORDERING_CUSTOMER:Synthetic Cobalt Tooling Ltd 214\nExample Street 17\n10115 Sampletown\nDE\n:ORDERING_INSTITUTION:SYNAXX01\n:ACCOUNT_WITH_INSTITUTION:SYNJXX02\n:BENEFICIARY_ACCOUNT:SYNACCTR3T8W6Z2\n:BENEFICIARY:Synthetic Societe Ceramics 088\nFictional Quay 4\n69002 Exampleburg\nFR\n:REMITTANCE:Synthetic invoice batch 418\nSettles purchase orders 771204 7712\n05 771219 and credit note 330918 fo\nr the quarter+\n",
+      "selfReport": "TRFR",
+      "codeOnlyDecision": "REJECT",
+      "losses": [
+        {
+          "kind": "TRUNCATED",
+          "path": "CdtTrfTxInf/PmtId/EndToEndId",
+          "value": "SYN-E2E-INV-2027-000418",
+          "field": "END_TO_END"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/StrtNm",
+          "value": "Example Street",
+          "field": "ORDERING_CUSTOMER"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/BldgNb",
+          "value": "17",
+          "field": "ORDERING_CUSTOMER"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/PstCd",
+          "value": "10115",
+          "field": "ORDERING_CUSTOMER"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/TwnNm",
+          "value": "Sampletown",
+          "field": "ORDERING_CUSTOMER"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/Ctry",
+          "value": "DE",
+          "field": "ORDERING_CUSTOMER"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/Dbtr/Id/OrgId/LEI",
+          "value": "SYNTHLEI7Q4K2M9X3RXX",
+          "field": null
+        },
+        {
+          "kind": "ALTERED",
+          "path": "CdtTrfTxInf/Cdtr/Nm",
+          "value": "Synthetic Société Ceramics 088",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/StrtNm",
+          "value": "Fictional Quay",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/BldgNb",
+          "value": "4",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/PstCd",
+          "value": "69002",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/TwnNm",
+          "value": "Exampleburg",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/Ctry",
+          "value": "FR",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/UltmtCdtr/Nm",
+          "value": "Synthetic Beneficial Willow Trust 031",
+          "field": null
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[1]/RfrdDocInf/Nb",
+          "value": "INV-2027-0418",
+          "field": "REMITTANCE"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[1]/RfrdDocAmt/DuePyblAmt/@Ccy",
+          "value": "EUR",
+          "field": "REMITTANCE"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[1]/RfrdDocAmt/DuePyblAmt",
+          "value": "30150.00",
+          "field": "REMITTANCE"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[2]/RfrdDocInf/Nb",
+          "value": "INV-2027-0419",
+          "field": "REMITTANCE"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[2]/RfrdDocAmt/DuePyblAmt/@Ccy",
+          "value": "EUR",
+          "field": "REMITTANCE"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[2]/RfrdDocAmt/DuePyblAmt",
+          "value": "18100.00",
+          "field": "REMITTANCE"
+        }
+      ],
+      "strict": "REJECT",
+      "strictRejectedFor": [
+        "CdtTrfTxInf/PmtId/EndToEndId",
+        "CdtTrfTxInf/Cdtr/Nm",
+        "CdtTrfTxInf/UltmtCdtr/Nm"
+      ],
+      "lenient": "REJECT",
+      "lenientRejectedFor": [
+        "CdtTrfTxInf/PmtId/EndToEndId"
+      ]
+    },
+    {
+      "target": "CORE",
+      "rendered": "{\"msg_id\":\"SYN-20270213-042\",\"created_at\":\"2027-02-13T09:30:00\",\"tx_count\":\"1\",\"settlement_method\":\"INDA\",\"instr_ref\":\"SI-20270213-042\",\"e2e_ref\":\"SYN-E2E-INV-2027-000418\",\"uetr\":\"6f1c2a9e-3b7d-4c2e-9a51-0d4e8b7c2f10\",\"value_date\":\"2027-02-13\",\"ccy\":\"EUR\",\"amount\":\"48250.00\",\"charge_bearer\":\"SHAR\",\"payer_name\":\"Synthetic Cobalt Tooling Ltd 214\",\"payer_address\":\"Example Street 17, 10115 Sampletown, DE\",\"payer_lei\":\"SYNTHLEI7Q4K2M9X3RXX\",\"payer_account\":\"SYNACCTQ7M2K4P9\",\"payer_bank\":\"SYNAXX01\",\"payee_bank\":\"SYNJXX02\",\"payee_name\":\"Synthetic Société Ceramics 088\",\"payee_address\":\"Fictional Quay 4, 69002 Exampleburg, FR\",\"payee_account\":\"SYNACCTR3T8W6Z2\",\"remittance\":\"Synthetic invoice batch 418 / Settles purchase orders 771204 771205 771219 and credit note 330918 for the quarter / /INV/INV-2027-0418/EUR30\"}",
+      "selfReport": null,
+      "codeOnlyDecision": "ACCEPT",
+      "losses": [
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/StrtNm",
+          "value": "Example Street",
+          "field": "payer_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/BldgNb",
+          "value": "17",
+          "field": "payer_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/PstCd",
+          "value": "10115",
+          "field": "payer_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/TwnNm",
+          "value": "Sampletown",
+          "field": "payer_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Dbtr/PstlAdr/Ctry",
+          "value": "DE",
+          "field": "payer_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/StrtNm",
+          "value": "Fictional Quay",
+          "field": "payee_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/BldgNb",
+          "value": "4",
+          "field": "payee_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/PstCd",
+          "value": "69002",
+          "field": "payee_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/TwnNm",
+          "value": "Exampleburg",
+          "field": "payee_address"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/Cdtr/PstlAdr/Ctry",
+          "value": "FR",
+          "field": "payee_address"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/UltmtCdtr/Nm",
+          "value": "Synthetic Beneficial Willow Trust 031",
+          "field": null
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[1]/RfrdDocInf/Nb",
+          "value": "INV-2027-0418",
+          "field": "remittance"
+        },
+        {
+          "kind": "FOLDED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[1]/RfrdDocAmt/DuePyblAmt/@Ccy",
+          "value": "EUR",
+          "field": "remittance"
+        },
+        {
+          "kind": "TRUNCATED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[1]/RfrdDocAmt/DuePyblAmt",
+          "value": "30150.00",
+          "field": "remittance"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[2]/RfrdDocInf/Nb",
+          "value": "INV-2027-0419",
+          "field": "remittance"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[2]/RfrdDocAmt/DuePyblAmt/@Ccy",
+          "value": "EUR",
+          "field": "remittance"
+        },
+        {
+          "kind": "DROPPED",
+          "path": "CdtTrfTxInf/RmtInf/Strd[2]/RfrdDocAmt/DuePyblAmt",
+          "value": "18100.00",
+          "field": "remittance"
+        }
+      ],
+      "strict": "REJECT",
+      "strictRejectedFor": [
+        "CdtTrfTxInf/UltmtCdtr/Nm"
+      ],
+      "lenient": "ACCEPT_WITH_RECORD",
+      "lenientRejectedFor": []
+    }
+  ]
+}

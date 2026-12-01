@@ -1,0 +1,16 @@
+{
+  "name": "iso20022-lossless-mapping",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Map ISO 20022 payment messages into narrower formats without silent data loss: keep the original, detect loss field by field with a round trip, and reject or record by policy. Companion lab for Article 29.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/xml.test.ts tests/detect.test.ts tests/policy.test.ts tests/pipeline.test.ts tests/experiment.test.ts tests/harness.test.ts",
+    "report": "node scripts/report.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}
