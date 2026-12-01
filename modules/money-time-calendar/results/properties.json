@@ -1,0 +1,317 @@
+{
+  "label": "Simulated result",
+  "seed": 20240229,
+  "casesPerRun": 1000,
+  "matrix": [
+    {
+      "impl": "correct",
+      "mode": "uniform",
+      "caughtBy": [],
+      "firstCounterexample": null
+    },
+    {
+      "impl": "B1-add-one-to-year",
+      "mode": "uniform",
+      "caughtBy": [],
+      "firstCounterexample": null
+    },
+    {
+      "impl": "B2-date-rollover",
+      "mode": "uniform",
+      "caughtBy": [
+        "P2"
+      ],
+      "firstCounterexample": "2088-04-29 + 10m = 2089-03-01, expected 2089-02-28"
+    },
+    {
+      "impl": "B3-wall-clock-batch",
+      "mode": "uniform",
+      "caughtBy": [
+        "P4"
+      ],
+      "firstCounterexample": "schedule bank-local 179min from 2025-03-08: missing 2025-03-08, twice -"
+    },
+    {
+      "impl": "B4-fixed-offset-cutoff",
+      "mode": "uniform",
+      "caughtBy": [
+        "P3",
+        "P5a"
+      ],
+      "firstCounterexample": "instant 1663794600000 -> 2022-09-21, expected 2022-09-22"
+    },
+    {
+      "impl": "B5-stale-holiday-table",
+      "mode": "uniform",
+      "caughtBy": [
+        "P5a",
+        "P5b"
+      ],
+      "firstCounterexample": "decision at 1656060780000 -> 2022-06-24, expected 2022-06-27"
+    },
+    {
+      "impl": "correct",
+      "mode": "edge",
+      "caughtBy": [],
+      "firstCounterexample": null
+    },
+    {
+      "impl": "B1-add-one-to-year",
+      "mode": "edge",
+      "caughtBy": [
+        "P1"
+      ],
+      "firstCounterexample": "2024-02-29 + 2y = 2026-2-29 (not a date)"
+    },
+    {
+      "impl": "B2-date-rollover",
+      "mode": "edge",
+      "caughtBy": [
+        "P1",
+        "P2"
+      ],
+      "firstCounterexample": "2024-02-29 + 2y = 2026-03-01, expected 2026-02-28"
+    },
+    {
+      "impl": "B3-wall-clock-batch",
+      "mode": "edge",
+      "caughtBy": [
+        "P4"
+      ],
+      "firstCounterexample": "schedule bank-local 150min from 2022-03-12: missing 2022-03-12, twice -"
+    },
+    {
+      "impl": "B4-fixed-offset-cutoff",
+      "mode": "edge",
+      "caughtBy": [
+        "P3",
+        "P5a"
+      ],
+      "firstCounterexample": "instant 1836939120000 -> 2028-03-17, expected 2028-03-20"
+    },
+    {
+      "impl": "B5-stale-holiday-table",
+      "mode": "edge",
+      "caughtBy": [
+        "P5a",
+        "P5b"
+      ],
+      "firstCounterexample": "decision at 1630404000000 -> 2021-08-31, expected 2021-09-01"
+    }
+  ],
+  "curves": {
+    "seeds": 200,
+    "cap": 10000,
+    "grid": [
+      10,
+      30,
+      100,
+      300,
+      1000,
+      3000,
+      10000
+    ],
+    "rows": [
+      {
+        "impl": "B1-add-one-to-year",
+        "property": "P1",
+        "mode": "uniform",
+        "seedsFinding": {
+          "10": 0,
+          "30": 2,
+          "100": 7,
+          "300": 31,
+          "1000": 84,
+          "3000": 159,
+          "10000": 199
+        },
+        "medianCasesToFirstFailure": 1216
+      },
+      {
+        "impl": "B1-add-one-to-year",
+        "property": "P1",
+        "mode": "edge",
+        "seedsFinding": {
+          "10": 60,
+          "30": 135,
+          "100": 195,
+          "300": 200,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 20
+      },
+      {
+        "impl": "B2-date-rollover",
+        "property": "P2",
+        "mode": "uniform",
+        "seedsFinding": {
+          "10": 28,
+          "30": 63,
+          "100": 147,
+          "300": 195,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 56
+      },
+      {
+        "impl": "B2-date-rollover",
+        "property": "P2",
+        "mode": "edge",
+        "seedsFinding": {
+          "10": 116,
+          "30": 184,
+          "100": 200,
+          "300": 200,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 8
+      },
+      {
+        "impl": "B3-wall-clock-batch",
+        "property": "P4",
+        "mode": "uniform",
+        "seedsFinding": {
+          "10": 2,
+          "30": 4,
+          "100": 13,
+          "300": 25,
+          "1000": 89,
+          "3000": 159,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 1152
+      },
+      {
+        "impl": "B3-wall-clock-batch",
+        "property": "P4",
+        "mode": "edge",
+        "seedsFinding": {
+          "10": 179,
+          "30": 200,
+          "100": 200,
+          "300": 200,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 4
+      },
+      {
+        "impl": "B4-fixed-offset-cutoff",
+        "property": "P3",
+        "mode": "uniform",
+        "seedsFinding": {
+          "10": 39,
+          "30": 95,
+          "100": 169,
+          "300": 199,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 33
+      },
+      {
+        "impl": "B4-fixed-offset-cutoff",
+        "property": "P3",
+        "mode": "edge",
+        "seedsFinding": {
+          "10": 79,
+          "30": 155,
+          "100": 199,
+          "300": 200,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 13
+      },
+      {
+        "impl": "B5-stale-holiday-table",
+        "property": "P5a",
+        "mode": "uniform",
+        "seedsFinding": {
+          "10": 18,
+          "30": 74,
+          "100": 162,
+          "300": 196,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 41
+      },
+      {
+        "impl": "B5-stale-holiday-table",
+        "property": "P5a",
+        "mode": "edge",
+        "seedsFinding": {
+          "10": 183,
+          "30": 200,
+          "100": 200,
+          "300": 200,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 3
+      },
+      {
+        "impl": "B5-stale-holiday-table",
+        "property": "P5b",
+        "mode": "uniform",
+        "seedsFinding": {
+          "10": 200,
+          "30": 200,
+          "100": 200,
+          "300": 200,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 1
+      },
+      {
+        "impl": "B5-stale-holiday-table",
+        "property": "P5b",
+        "mode": "edge",
+        "seedsFinding": {
+          "10": 200,
+          "30": 200,
+          "100": 200,
+          "300": 200,
+          "1000": 200,
+          "3000": 200,
+          "10000": 200
+        },
+        "medianCasesToFirstFailure": 1
+      }
+    ]
+  },
+  "analyticB1": {
+    "perCaseProbability": 0.0005042,
+    "expectedShareFinding": {
+      "10": 0.005,
+      "30": 0.015,
+      "100": 0.049,
+      "300": 0.14,
+      "1000": 0.396,
+      "3000": 0.78,
+      "10000": 0.994
+    }
+  },
+  "generatorCheck": {
+    "cases": 10000,
+    "seed": 20240229,
+    "leapDaysDrawn": {
+      "uniform": 5,
+      "edge": 407
+    }
+  }
+}

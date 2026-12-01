@@ -1,0 +1,183 @@
+{
+  "label": "Simulated result",
+  "leap": [
+    {
+      "input": "2012-02-29",
+      "add": "+1 year",
+      "results": {
+        "correct": "2013-02-28",
+        "B1-add-one-to-year": "2013-02-29 (invalid)",
+        "B2-date-rollover": "2013-03-01"
+      }
+    },
+    {
+      "input": "2024-02-29",
+      "add": "+1 year",
+      "results": {
+        "correct": "2025-02-28",
+        "B1-add-one-to-year": "2025-02-29 (invalid)",
+        "B2-date-rollover": "2025-03-01"
+      }
+    },
+    {
+      "input": "2024-01-31",
+      "add": "+1 month",
+      "results": {
+        "correct": "2024-02-29",
+        "B1-add-one-to-year": "2024-02-29",
+        "B2-date-rollover": "2024-03-02"
+      }
+    },
+    {
+      "input": "2096-02-29",
+      "add": "+4 years",
+      "results": {
+        "correct": "2100-02-28",
+        "B1-add-one-to-year": "2100-02-29 (invalid)",
+        "B2-date-rollover": "2100-03-01"
+      }
+    },
+    {
+      "input": "2023-03-31",
+      "add": "+6 months",
+      "results": {
+        "correct": "2023-09-30",
+        "B1-add-one-to-year": "2023-09-30",
+        "B2-date-rollover": "2023-10-01"
+      }
+    }
+  ],
+  "cutoff": [
+    {
+      "id": "W1",
+      "utc": "2027-03-12T21:40:00Z",
+      "local": "2027-03-12 16:40 (UTC-05:00)",
+      "businessDate": "2027-03-12",
+      "reason": "before-cutoff",
+      "fixedOffsetBusinessDate": "2027-03-12",
+      "agree": true
+    },
+    {
+      "id": "W2",
+      "utc": "2027-03-12T21:50:00Z",
+      "local": "2027-03-12 16:50 (UTC-05:00)",
+      "businessDate": "2027-03-15",
+      "reason": "after-cutoff",
+      "fixedOffsetBusinessDate": "2027-03-15",
+      "agree": true
+    },
+    {
+      "id": "S1",
+      "utc": "2027-03-15T20:40:00Z",
+      "local": "2027-03-15 16:40 (UTC-04:00)",
+      "businessDate": "2027-03-15",
+      "reason": "before-cutoff",
+      "fixedOffsetBusinessDate": "2027-03-15",
+      "agree": true
+    },
+    {
+      "id": "S2",
+      "utc": "2027-03-15T20:50:00Z",
+      "local": "2027-03-15 16:50 (UTC-04:00)",
+      "businessDate": "2027-03-16",
+      "reason": "after-cutoff",
+      "fixedOffsetBusinessDate": "2027-03-15",
+      "agree": false
+    },
+    {
+      "id": "S3",
+      "utc": "2027-03-15T21:40:00Z",
+      "local": "2027-03-15 17:40 (UTC-04:00)",
+      "businessDate": "2027-03-16",
+      "reason": "after-cutoff",
+      "fixedOffsetBusinessDate": "2027-03-15",
+      "agree": false
+    },
+    {
+      "id": "H1",
+      "utc": "2027-06-18T20:50:00Z",
+      "local": "2027-06-18 16:50 (UTC-04:00)",
+      "businessDate": "2027-06-21",
+      "reason": "after-cutoff",
+      "fixedOffsetBusinessDate": "2027-06-18",
+      "agree": false
+    }
+  ],
+  "doubleFireNight": [
+    {
+      "scheduleTimeHeader": "2027-11-07T05:30:00Z",
+      "local": "2027-11-07 01:30 (UTC-04:00)",
+      "naivePeriod": "2027-11-06"
+    },
+    {
+      "scheduleTimeHeader": "2027-11-07T06:30:00Z",
+      "local": "2027-11-07 01:30 (UTC-05:00)",
+      "naivePeriod": "2027-11-06"
+    }
+  ],
+  "publishedTable": {
+    "cells": 55,
+    "marksAgreeWithWeekday": 55,
+    "rulesReproduceDates": 55,
+    "closuresGenerated": 50,
+    "closuresFromTable": 50,
+    "closuresEqual": true,
+    "disagreements": []
+  },
+  "policyDisagreements": [
+    {
+      "holiday": "Juneteenth National Independence Day 2021",
+      "falls": "2021-06-19",
+      "federalOfficesClosed": "2021-06-18",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "Christmas Day 2021",
+      "falls": "2021-12-25",
+      "federalOfficesClosed": "2021-12-24",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "New Year's Day 2022",
+      "falls": "2022-01-01",
+      "federalOfficesClosed": "2021-12-31",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "Veterans Day 2023",
+      "falls": "2023-11-11",
+      "federalOfficesClosed": "2023-11-10",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "Independence Day 2026",
+      "falls": "2026-07-04",
+      "federalOfficesClosed": "2026-07-03",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "Juneteenth National Independence Day 2027",
+      "falls": "2027-06-19",
+      "federalOfficesClosed": "2027-06-18",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "Christmas Day 2027",
+      "falls": "2027-12-25",
+      "federalOfficesClosed": "2027-12-24",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "New Year's Day 2028",
+      "falls": "2028-01-01",
+      "federalOfficesClosed": "2027-12-31",
+      "reserveBanks": "open"
+    },
+    {
+      "holiday": "Veterans Day 2028",
+      "falls": "2028-11-11",
+      "federalOfficesClosed": "2028-11-10",
+      "reserveBanks": "open"
+    }
+  ]
+}

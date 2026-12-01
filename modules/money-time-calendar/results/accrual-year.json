@@ -1,0 +1,223 @@
+{
+  "label": "Simulated result",
+  "retriedFireIndices": [
+    40,
+    180,
+    300
+  ],
+  "rows": [
+    {
+      "schedule": "01:30 America/New_York",
+      "model": "twice-and-skip",
+      "handler": "naive",
+      "requests": 368,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [
+        "2027-02-10",
+        "2027-06-30",
+        "2027-10-28",
+        "2027-11-06"
+      ],
+      "late": []
+    },
+    {
+      "schedule": "01:30 America/New_York",
+      "model": "twice-and-skip",
+      "handler": "header-dedupe",
+      "requests": 368,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [
+        "2027-11-06"
+      ],
+      "late": []
+    },
+    {
+      "schedule": "01:30 America/New_York",
+      "model": "twice-and-skip",
+      "handler": "period-ledger",
+      "requests": 368,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "01:30 America/New_York",
+      "model": "once-and-shift",
+      "handler": "naive",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [
+        "2027-02-10",
+        "2027-06-30",
+        "2027-10-28"
+      ],
+      "late": []
+    },
+    {
+      "schedule": "01:30 America/New_York",
+      "model": "once-and-shift",
+      "handler": "header-dedupe",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "01:30 America/New_York",
+      "model": "once-and-shift",
+      "handler": "period-ledger",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "02:30 America/New_York",
+      "model": "twice-and-skip",
+      "handler": "naive",
+      "requests": 366,
+      "expectedDays": 363,
+      "missing": [
+        "2027-03-13"
+      ],
+      "twice": [
+        "2027-02-10",
+        "2027-07-01",
+        "2027-10-29"
+      ],
+      "late": []
+    },
+    {
+      "schedule": "02:30 America/New_York",
+      "model": "twice-and-skip",
+      "handler": "header-dedupe",
+      "requests": 366,
+      "expectedDays": 363,
+      "missing": [
+        "2027-03-13"
+      ],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "02:30 America/New_York",
+      "model": "twice-and-skip",
+      "handler": "period-ledger",
+      "requests": 366,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": [
+        "2027-03-13"
+      ]
+    },
+    {
+      "schedule": "02:30 America/New_York",
+      "model": "once-and-shift",
+      "handler": "naive",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [
+        "2027-02-10",
+        "2027-06-30",
+        "2027-10-28"
+      ],
+      "late": []
+    },
+    {
+      "schedule": "02:30 America/New_York",
+      "model": "once-and-shift",
+      "handler": "header-dedupe",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "02:30 America/New_York",
+      "model": "once-and-shift",
+      "handler": "period-ledger",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "07:30 UTC",
+      "model": "twice-and-skip",
+      "handler": "naive",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [
+        "2027-02-10",
+        "2027-06-30",
+        "2027-10-28"
+      ],
+      "late": []
+    },
+    {
+      "schedule": "07:30 UTC",
+      "model": "twice-and-skip",
+      "handler": "header-dedupe",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "07:30 UTC",
+      "model": "twice-and-skip",
+      "handler": "period-ledger",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "07:30 UTC",
+      "model": "once-and-shift",
+      "handler": "naive",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [
+        "2027-02-10",
+        "2027-06-30",
+        "2027-10-28"
+      ],
+      "late": []
+    },
+    {
+      "schedule": "07:30 UTC",
+      "model": "once-and-shift",
+      "handler": "header-dedupe",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    },
+    {
+      "schedule": "07:30 UTC",
+      "model": "once-and-shift",
+      "handler": "period-ledger",
+      "requests": 367,
+      "expectedDays": 363,
+      "missing": [],
+      "twice": [],
+      "late": []
+    }
+  ]
+}
