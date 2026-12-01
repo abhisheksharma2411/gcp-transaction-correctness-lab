@@ -1,0 +1,66 @@
+{
+  "label": "Simulated result",
+  "asOfDay": "2026-03-06",
+  "views": {
+    "bank-a": [
+      {
+        "bankId": "bank-a",
+        "asOfDay": "2026-03-06",
+        "ownerId": "u01",
+        "ownershipCategory": "SINGLE",
+        "currentBalanceMinor": 182500,
+        "accruedInterestMinor": 0
+      },
+      {
+        "bankId": "bank-a",
+        "asOfDay": "2026-03-06",
+        "ownerId": "u02",
+        "ownershipCategory": "SINGLE",
+        "currentBalanceMinor": 87000,
+        "accruedInterestMinor": 0
+      },
+      {
+        "bankId": "bank-a",
+        "asOfDay": "2026-03-06",
+        "ownerId": "u03",
+        "ownershipCategory": "SINGLE",
+        "currentBalanceMinor": 210000,
+        "accruedInterestMinor": 0
+      }
+    ],
+    "bank-b": [
+      {
+        "bankId": "bank-b",
+        "asOfDay": "2026-03-06",
+        "ownerId": "u03",
+        "ownershipCategory": "SINGLE",
+        "currentBalanceMinor": 40000,
+        "accruedInterestMinor": 0
+      },
+      {
+        "bankId": "bank-b",
+        "asOfDay": "2026-03-06",
+        "ownerId": "u04",
+        "ownershipCategory": "SINGLE",
+        "currentBalanceMinor": 68000,
+        "accruedInterestMinor": 0
+      },
+      {
+        "bankId": "bank-b",
+        "asOfDay": "2026-03-06",
+        "ownerId": "u05",
+        "ownershipCategory": "SINGLE",
+        "currentBalanceMinor": 39000,
+        "accruedInterestMinor": 0
+      },
+      {
+        "bankId": "bank-b",
+        "asOfDay": "2026-03-06",
+        "ownerId": "u06",
+        "ownershipCategory": "SINGLE",
+        "currentBalanceMinor": 240000,
+        "accruedInterestMinor": 0
+      }
+    ]
+  }
+}

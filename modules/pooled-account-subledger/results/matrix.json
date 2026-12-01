@@ -1,0 +1,610 @@
+{
+  "label": "Simulated result",
+  "plants": [
+    {
+      "id": "P1",
+      "title": "bank charges an account fee nobody allocated",
+      "expected": "FEE_NOT_ALLOCATED"
+    },
+    {
+      "id": "P2",
+      "title": "bank credits interest nobody allocated",
+      "expected": "INTEREST_NOT_ALLOCATED"
+    },
+    {
+      "id": "P3",
+      "title": "deposit posted today, cash arrives tomorrow (timing, not a break)",
+      "expected": "TIMING (no break)"
+    },
+    {
+      "id": "P4",
+      "title": "deposit credited to the owner, cash never arrives",
+      "expected": "STALE_IN_TRANSIT"
+    },
+    {
+      "id": "P5",
+      "title": "owner moved to another bank in the ledger, cash never moved",
+      "expected": "CROSS_BANK_MOVE_UNFUNDED"
+    },
+    {
+      "id": "P6",
+      "title": "deposit posted to the wrong owner at the same bank",
+      "expected": "MISATTRIBUTED"
+    },
+    {
+      "id": "P7",
+      "title": "withdrawal posted twice in the ledger, paid once by the bank",
+      "expected": "DUPLICATE_POSTING"
+    },
+    {
+      "id": "P8",
+      "title": "money arrives at the bank with no owner",
+      "expected": "UNALLOCATED_CASH"
+    },
+    {
+      "id": "P9",
+      "title": "the app shows a credit the ledger and the bank never had",
+      "expected": "PROGRAM_ONLY_ITEM"
+    }
+  ],
+  "variants": [
+    {
+      "name": "FULL",
+      "removes": "nothing",
+      "cleanWorldAlarms": 0,
+      "named": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "silent": [
+        "P3"
+      ]
+    },
+    {
+      "name": "IDENTITY",
+      "removes": "nothing (harness guard)",
+      "cleanWorldAlarms": 0,
+      "named": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "silent": [
+        "P3"
+      ]
+    },
+    {
+      "name": "SUM_ONLY_PER_BANK",
+      "removes": "line matching, causes and the owner check; keeps one total per bank",
+      "cleanWorldAlarms": 0,
+      "named": [],
+      "silent": [
+        "P6",
+        "P9"
+      ]
+    },
+    {
+      "name": "SUM_ONLY_PROGRAM",
+      "removes": "everything but one total across both banks",
+      "cleanWorldAlarms": 0,
+      "named": [],
+      "silent": [
+        "P5",
+        "P6",
+        "P9"
+      ]
+    },
+    {
+      "name": "NO_OWNER_CHECK",
+      "removes": "the programme-manager comparison",
+      "cleanWorldAlarms": 0,
+      "named": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P7",
+        "P8"
+      ],
+      "silent": [
+        "P3",
+        "P6",
+        "P9"
+      ]
+    },
+    {
+      "name": "BOOK_TRANSFERS",
+      "removes": "the cash test for moves between banks",
+      "cleanWorldAlarms": 0,
+      "named": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "silent": [
+        "P3"
+      ]
+    },
+    {
+      "name": "NO_AGEING",
+      "removes": "the in-transit age limit",
+      "cleanWorldAlarms": 0,
+      "named": [
+        "P1",
+        "P2",
+        "P3",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "silent": [
+        "P3",
+        "P4",
+        "P5"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "plant": "P1",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P2",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P3",
+      "variant": "FULL",
+      "alarm": false,
+      "named": true,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P4",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P5",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P6",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P7",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P8",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P9",
+      "variant": "FULL",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P1",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P2",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P3",
+      "variant": "IDENTITY",
+      "alarm": false,
+      "named": true,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P4",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P5",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P6",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P7",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P8",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P9",
+      "variant": "IDENTITY",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P1",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P2",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P3",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P4",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P5",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 2
+    },
+    {
+      "plant": "P6",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P7",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P8",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P9",
+      "variant": "SUM_ONLY_PER_BANK",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P1",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P2",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P3",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P4",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P5",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P6",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P7",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P8",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P9",
+      "variant": "SUM_ONLY_PROGRAM",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P1",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P2",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P3",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": false,
+      "named": true,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P4",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P5",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P6",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P7",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P8",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P9",
+      "variant": "NO_OWNER_CHECK",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P1",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P2",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P3",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": false,
+      "named": true,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P4",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P5",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": false,
+      "breaksRaised": 2
+    },
+    {
+      "plant": "P6",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P7",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P8",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P9",
+      "variant": "BOOK_TRANSFERS",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P1",
+      "variant": "NO_AGEING",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P2",
+      "variant": "NO_AGEING",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P3",
+      "variant": "NO_AGEING",
+      "alarm": false,
+      "named": true,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P4",
+      "variant": "NO_AGEING",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P5",
+      "variant": "NO_AGEING",
+      "alarm": false,
+      "named": false,
+      "breaksRaised": 0
+    },
+    {
+      "plant": "P6",
+      "variant": "NO_AGEING",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P7",
+      "variant": "NO_AGEING",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P8",
+      "variant": "NO_AGEING",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    },
+    {
+      "plant": "P9",
+      "variant": "NO_AGEING",
+      "alarm": true,
+      "named": true,
+      "breaksRaised": 1
+    }
+  ]
+}

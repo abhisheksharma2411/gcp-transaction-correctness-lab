@@ -1,0 +1,585 @@
+{
+  "label": "Simulated result",
+  "verdict": "BREAKS",
+  "breaks": [
+    {
+      "cause": "STALE_IN_TRANSIT",
+      "ref": "ach-u02-0302",
+      "banks": [
+        "bank-a"
+      ],
+      "amountMinor": 12000,
+      "firstSeenDay": "2026-03-04",
+      "seenBy": [
+        "cash"
+      ],
+      "beneficiaryId": "u02"
+    },
+    {
+      "cause": "MISATTRIBUTED",
+      "ref": "ach-u05-0304",
+      "banks": [
+        "bank-b"
+      ],
+      "amountMinor": 25000,
+      "firstSeenDay": "2026-03-04",
+      "seenBy": [
+        "owner"
+      ],
+      "beneficiaryId": "u06",
+      "programBeneficiaryId": "u05"
+    },
+    {
+      "cause": "FEE_NOT_ALLOCATED",
+      "ref": "fee-a-0303",
+      "banks": [
+        "bank-a"
+      ],
+      "amountMinor": 2500,
+      "firstSeenDay": "2026-03-03",
+      "seenBy": [
+        "cash"
+      ]
+    },
+    {
+      "cause": "INTEREST_NOT_ALLOCATED",
+      "ref": "int-b-0305",
+      "banks": [
+        "bank-b"
+      ],
+      "amountMinor": 1840,
+      "firstSeenDay": "2026-03-05",
+      "seenBy": [
+        "cash"
+      ]
+    },
+    {
+      "cause": "CROSS_BANK_MOVE_UNFUNDED",
+      "ref": "mv-u03-0303",
+      "banks": [
+        "bank-a",
+        "bank-b"
+      ],
+      "amountMinor": 40000,
+      "firstSeenDay": "2026-03-05",
+      "seenBy": [
+        "cash"
+      ],
+      "beneficiaryId": "u03"
+    },
+    {
+      "cause": "PROGRAM_ONLY_ITEM",
+      "ref": "promo-u02-0305",
+      "banks": [],
+      "amountMinor": 3000,
+      "firstSeenDay": "2026-03-05",
+      "seenBy": [
+        "owner"
+      ],
+      "programBeneficiaryId": "u02"
+    },
+    {
+      "cause": "UNALLOCATED_CASH",
+      "ref": "unk-b-0305",
+      "banks": [
+        "bank-b"
+      ],
+      "amountMinor": 7500,
+      "firstSeenDay": "2026-03-05",
+      "seenBy": [
+        "cash"
+      ]
+    },
+    {
+      "cause": "DUPLICATE_POSTING",
+      "ref": "wd-u04-0304",
+      "banks": [
+        "bank-b"
+      ],
+      "amountMinor": 6000,
+      "firstSeenDay": "2026-03-04",
+      "seenBy": [
+        "cash",
+        "owner"
+      ],
+      "beneficiaryId": "u04"
+    }
+  ],
+  "days": [
+    {
+      "day": "2026-03-02",
+      "bankDays": [
+        {
+          "bankId": "bank-a",
+          "day": "2026-03-02",
+          "statedClosingMinor": 470000,
+          "ledgerTotalMinor": 482000,
+          "differenceMinor": -12000,
+          "explainedMinor": -12000,
+          "residualMinor": 0,
+          "linesExamined": 1,
+          "postingsExamined": 2
+        },
+        {
+          "bankId": "bank-b",
+          "day": "2026-03-02",
+          "statedClosingMinor": 285000,
+          "ledgerTotalMinor": 285000,
+          "differenceMinor": 0,
+          "explainedMinor": 0,
+          "residualMinor": 0,
+          "linesExamined": 1,
+          "postingsExamined": 1
+        }
+      ],
+      "ownersExamined": 6,
+      "breaks": [],
+      "timing": [
+        {
+          "ref": "ach-u02-0302",
+          "bankId": "bank-a",
+          "amountMinor": 12000,
+          "postedDay": "2026-03-02",
+          "ageDays": 0
+        }
+      ]
+    },
+    {
+      "day": "2026-03-03",
+      "bankDays": [
+        {
+          "bankId": "bank-a",
+          "day": "2026-03-03",
+          "statedClosingMinor": 467500,
+          "ledgerTotalMinor": 492000,
+          "differenceMinor": -24500,
+          "explainedMinor": -24500,
+          "residualMinor": 0,
+          "linesExamined": 2,
+          "postingsExamined": 4
+        },
+        {
+          "bankId": "bank-b",
+          "day": "2026-03-03",
+          "statedClosingMinor": 325000,
+          "ledgerTotalMinor": 365000,
+          "differenceMinor": -40000,
+          "explainedMinor": -40000,
+          "residualMinor": 0,
+          "linesExamined": 2,
+          "postingsExamined": 3
+        }
+      ],
+      "ownersExamined": 6,
+      "breaks": [
+        {
+          "cause": "FEE_NOT_ALLOCATED",
+          "ref": "fee-a-0303",
+          "banks": [
+            "bank-a"
+          ],
+          "amountMinor": 2500,
+          "firstSeenDay": "2026-03-03",
+          "seenBy": [
+            "cash"
+          ]
+        }
+      ],
+      "timing": [
+        {
+          "ref": "ach-u01-0303",
+          "bankId": "bank-a",
+          "amountMinor": 50000,
+          "postedDay": "2026-03-03",
+          "ageDays": 0
+        },
+        {
+          "ref": "ach-u02-0302",
+          "bankId": "bank-a",
+          "amountMinor": 12000,
+          "postedDay": "2026-03-02",
+          "ageDays": 1
+        },
+        {
+          "ref": "mv-u03-0303",
+          "bankId": "bank-a",
+          "amountMinor": -40000,
+          "postedDay": "2026-03-03",
+          "ageDays": 0
+        },
+        {
+          "ref": "mv-u03-0303",
+          "bankId": "bank-b",
+          "amountMinor": 40000,
+          "postedDay": "2026-03-03",
+          "ageDays": 0
+        }
+      ]
+    },
+    {
+      "day": "2026-03-04",
+      "bankDays": [
+        {
+          "bankId": "bank-a",
+          "day": "2026-03-04",
+          "statedClosingMinor": 512500,
+          "ledgerTotalMinor": 487000,
+          "differenceMinor": 25500,
+          "explainedMinor": 25500,
+          "residualMinor": 0,
+          "linesExamined": 4,
+          "postingsExamined": 5
+        },
+        {
+          "bankId": "bank-b",
+          "day": "2026-03-04",
+          "statedClosingMinor": 344000,
+          "ledgerTotalMinor": 378000,
+          "differenceMinor": -34000,
+          "explainedMinor": -34000,
+          "residualMinor": 0,
+          "linesExamined": 4,
+          "postingsExamined": 6
+        }
+      ],
+      "ownersExamined": 6,
+      "breaks": [
+        {
+          "cause": "STALE_IN_TRANSIT",
+          "ref": "ach-u02-0302",
+          "banks": [
+            "bank-a"
+          ],
+          "amountMinor": 12000,
+          "firstSeenDay": "2026-03-04",
+          "seenBy": [
+            "cash"
+          ],
+          "beneficiaryId": "u02"
+        },
+        {
+          "cause": "MISATTRIBUTED",
+          "ref": "ach-u05-0304",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 25000,
+          "firstSeenDay": "2026-03-04",
+          "seenBy": [
+            "owner"
+          ],
+          "beneficiaryId": "u06",
+          "programBeneficiaryId": "u05"
+        },
+        {
+          "cause": "FEE_NOT_ALLOCATED",
+          "ref": "fee-a-0303",
+          "banks": [
+            "bank-a"
+          ],
+          "amountMinor": 2500,
+          "firstSeenDay": "2026-03-04",
+          "seenBy": [
+            "cash"
+          ]
+        },
+        {
+          "cause": "DUPLICATE_POSTING",
+          "ref": "wd-u04-0304",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 6000,
+          "firstSeenDay": "2026-03-04",
+          "seenBy": [
+            "cash",
+            "owner"
+          ],
+          "beneficiaryId": "u04"
+        }
+      ],
+      "timing": [
+        {
+          "ref": "mv-u03-0303",
+          "bankId": "bank-a",
+          "amountMinor": -40000,
+          "postedDay": "2026-03-03",
+          "ageDays": 1
+        },
+        {
+          "ref": "mv-u03-0303",
+          "bankId": "bank-b",
+          "amountMinor": 40000,
+          "postedDay": "2026-03-03",
+          "ageDays": 1
+        }
+      ]
+    },
+    {
+      "day": "2026-03-05",
+      "bankDays": [
+        {
+          "bankId": "bank-a",
+          "day": "2026-03-05",
+          "statedClosingMinor": 512500,
+          "ledgerTotalMinor": 487000,
+          "differenceMinor": 25500,
+          "explainedMinor": 25500,
+          "residualMinor": 0,
+          "linesExamined": 4,
+          "postingsExamined": 5
+        },
+        {
+          "bankId": "bank-b",
+          "day": "2026-03-05",
+          "statedClosingMinor": 362340,
+          "ledgerTotalMinor": 387000,
+          "differenceMinor": -24660,
+          "explainedMinor": -24660,
+          "residualMinor": 0,
+          "linesExamined": 7,
+          "postingsExamined": 7
+        }
+      ],
+      "ownersExamined": 6,
+      "breaks": [
+        {
+          "cause": "STALE_IN_TRANSIT",
+          "ref": "ach-u02-0302",
+          "banks": [
+            "bank-a"
+          ],
+          "amountMinor": 12000,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "cash"
+          ],
+          "beneficiaryId": "u02"
+        },
+        {
+          "cause": "MISATTRIBUTED",
+          "ref": "ach-u05-0304",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 25000,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "owner"
+          ],
+          "beneficiaryId": "u06",
+          "programBeneficiaryId": "u05"
+        },
+        {
+          "cause": "FEE_NOT_ALLOCATED",
+          "ref": "fee-a-0303",
+          "banks": [
+            "bank-a"
+          ],
+          "amountMinor": 2500,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "cash"
+          ]
+        },
+        {
+          "cause": "INTEREST_NOT_ALLOCATED",
+          "ref": "int-b-0305",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 1840,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "cash"
+          ]
+        },
+        {
+          "cause": "CROSS_BANK_MOVE_UNFUNDED",
+          "ref": "mv-u03-0303",
+          "banks": [
+            "bank-a",
+            "bank-b"
+          ],
+          "amountMinor": 40000,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "cash"
+          ],
+          "beneficiaryId": "u03"
+        },
+        {
+          "cause": "PROGRAM_ONLY_ITEM",
+          "ref": "promo-u02-0305",
+          "banks": [],
+          "amountMinor": 3000,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "owner"
+          ],
+          "programBeneficiaryId": "u02"
+        },
+        {
+          "cause": "UNALLOCATED_CASH",
+          "ref": "unk-b-0305",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 7500,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "cash"
+          ]
+        },
+        {
+          "cause": "DUPLICATE_POSTING",
+          "ref": "wd-u04-0304",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 6000,
+          "firstSeenDay": "2026-03-05",
+          "seenBy": [
+            "cash",
+            "owner"
+          ],
+          "beneficiaryId": "u04"
+        }
+      ],
+      "timing": []
+    },
+    {
+      "day": "2026-03-06",
+      "bankDays": [
+        {
+          "bankId": "bank-a",
+          "day": "2026-03-06",
+          "statedClosingMinor": 505000,
+          "ledgerTotalMinor": 479500,
+          "differenceMinor": 25500,
+          "explainedMinor": 25500,
+          "residualMinor": 0,
+          "linesExamined": 5,
+          "postingsExamined": 6
+        },
+        {
+          "bankId": "bank-b",
+          "day": "2026-03-06",
+          "statedClosingMinor": 362340,
+          "ledgerTotalMinor": 387000,
+          "differenceMinor": -24660,
+          "explainedMinor": -24660,
+          "residualMinor": 0,
+          "linesExamined": 7,
+          "postingsExamined": 7
+        }
+      ],
+      "ownersExamined": 6,
+      "breaks": [
+        {
+          "cause": "STALE_IN_TRANSIT",
+          "ref": "ach-u02-0302",
+          "banks": [
+            "bank-a"
+          ],
+          "amountMinor": 12000,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "cash"
+          ],
+          "beneficiaryId": "u02"
+        },
+        {
+          "cause": "MISATTRIBUTED",
+          "ref": "ach-u05-0304",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 25000,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "owner"
+          ],
+          "beneficiaryId": "u06",
+          "programBeneficiaryId": "u05"
+        },
+        {
+          "cause": "FEE_NOT_ALLOCATED",
+          "ref": "fee-a-0303",
+          "banks": [
+            "bank-a"
+          ],
+          "amountMinor": 2500,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "cash"
+          ]
+        },
+        {
+          "cause": "INTEREST_NOT_ALLOCATED",
+          "ref": "int-b-0305",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 1840,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "cash"
+          ]
+        },
+        {
+          "cause": "CROSS_BANK_MOVE_UNFUNDED",
+          "ref": "mv-u03-0303",
+          "banks": [
+            "bank-a",
+            "bank-b"
+          ],
+          "amountMinor": 40000,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "cash"
+          ],
+          "beneficiaryId": "u03"
+        },
+        {
+          "cause": "PROGRAM_ONLY_ITEM",
+          "ref": "promo-u02-0305",
+          "banks": [],
+          "amountMinor": 3000,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "owner"
+          ],
+          "programBeneficiaryId": "u02"
+        },
+        {
+          "cause": "UNALLOCATED_CASH",
+          "ref": "unk-b-0305",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 7500,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "cash"
+          ]
+        },
+        {
+          "cause": "DUPLICATE_POSTING",
+          "ref": "wd-u04-0304",
+          "banks": [
+            "bank-b"
+          ],
+          "amountMinor": 6000,
+          "firstSeenDay": "2026-03-06",
+          "seenBy": [
+            "cash",
+            "owner"
+          ],
+          "beneficiaryId": "u04"
+        }
+      ],
+      "timing": []
+    }
+  ]
+}

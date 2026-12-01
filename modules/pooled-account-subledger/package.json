@@ -1,0 +1,16 @@
+{
+  "name": "pooled-account-subledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A per-owner subledger for a pooled (for-benefit-of) account held at two partner banks, with a daily three-way reconciliation that names the cause of every break. Companion lab for Article 25.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/scenario.test.ts tests/reconcile.test.ts tests/controls.test.ts tests/view.test.ts",
+    "report": "node scripts/report.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

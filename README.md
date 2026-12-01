@@ -19,6 +19,7 @@ Part of **Production Systems on Google Cloud**.
 | [`double-entry-ledger`](modules/double-entry-ledger) | 14 — How to Build a Double-Entry Ledger on Spanner | Balances rebuilt from append-only postings agree with the running totals, under concurrency, retry, correction and replay |
 | [`outbox-inbox-replay`](modules/outbox-inbox-replay) | 17 — Transactional Outbox, Inbox, and Replay | An event-lineage verifier audits the chain from business change to consumer effect and reports what it is missing |
 | [`dispute-deadline-workflow`](modules/dispute-deadline-workflow) | 21 — Chargebacks Are Deadline Systems | A versioned deadline and evidence-manifest engine with deterministic replay, where the deadline is a supplied parameter rather than an assumed constant |
+| [`pooled-account-subledger`](modules/pooled-account-subledger) | 25 — Whose Money Is in the Pooled Account? | A per-bank, per-owner daily three-way reconciliation names every planted break, and a sum-only check misses an offsetting pair |
 
 Further modules are added as their articles are written. Each module is
 self-contained and exposes the same entry point:
