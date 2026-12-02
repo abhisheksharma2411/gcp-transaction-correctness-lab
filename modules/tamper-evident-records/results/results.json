@@ -1,0 +1,730 @@
+{
+  "label": "Simulated result",
+  "programme": {
+    "streams": [
+      "ORD:rec-6y",
+      "CNF:rec-6y",
+      "COM:rec-3y"
+    ],
+    "days": 5,
+    "perDay": 40,
+    "records": 600
+  },
+  "scenarios": [
+    {
+      "id": "C0",
+      "group": "clean",
+      "title": "clean week, 600 records",
+      "responses": [],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R1",
+      "group": "refused",
+      "title": "delete a retained record",
+      "responses": [
+        "RETENTION_POLICY_NOT_MET_403"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R2",
+      "group": "refused",
+      "title": "overwrite a retained record",
+      "responses": [
+        "RETENTION_POLICY_NOT_MET_403"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R3",
+      "group": "refused",
+      "title": "shorten a locked retention period",
+      "responses": [
+        "LOCKED_POLICY_400"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R4",
+      "group": "refused",
+      "title": "remove a locked retention policy",
+      "responses": [
+        "LOCKED_POLICY_400"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R5",
+      "group": "refused",
+      "title": "delete the whole records bucket",
+      "responses": [
+        "RETENTION_POLICY_NOT_MET_403"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R6",
+      "group": "refused",
+      "title": "delete the records project",
+      "responses": [
+        "PROJECT_HAS_LIEN"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R7",
+      "group": "refused",
+      "title": "destroy the key version that encrypts the records",
+      "responses": [
+        "KEY_PROTECTS_LOCKED_OBJECT"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "R8",
+      "group": "refused",
+      "title": "lifecycle rule set to 30 days on a 3-year bucket",
+      "responses": [
+        "OK",
+        "deleted 0"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 600
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "D1",
+      "group": "detected",
+      "title": "versioned bucket: an overwrite makes a new live version",
+      "responses": [
+        "OK"
+      ],
+      "findings": {
+        "ALTERED": 1,
+        "REPLACED": 1
+      },
+      "mustName": [
+        "ORD/d001/000050"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 599,
+        "CHANGED": 1
+      },
+      "sample": [
+        {
+          "code": "ALTERED",
+          "subject": "ORD/d001/000050",
+          "detail": "hash does not match the one committed by record 51"
+        },
+        {
+          "code": "REPLACED",
+          "subject": "ORD/d001/000050",
+          "detail": "live generation 1616 is not the first written, 1133"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "D2",
+      "group": "detected",
+      "title": "editable metadata changed on a locked record",
+      "responses": [
+        "OK"
+      ],
+      "findings": {
+        "METADATA_DRIFT": 1
+      },
+      "mustName": [
+        "CNF/d002/000100"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 599,
+        "METADATA_CHANGED": 1
+      },
+      "sample": [
+        {
+          "code": "METADATA_DRIFT",
+          "subject": "CNF/d002/000100",
+          "detail": "editable metadata differs from what was indexed at write time"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "D3",
+      "group": "detected",
+      "title": "lock step skipped: policy removed, record deleted early",
+      "responses": [
+        "OK",
+        "OK"
+      ],
+      "findings": {
+        "BUCKET_NOT_LOCKED": 3,
+        "RETENTION_TOO_SHORT": 1,
+        "NO_PROJECT_LIEN": 2,
+        "DISPOSED_EARLY": 1
+      },
+      "mustName": [
+        "ORD/d000/000007"
+      ],
+      "outcomes": {
+        "lockOnly": "flagged",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 599,
+        "DELETED_EARLY": 1
+      },
+      "sample": [
+        {
+          "code": "BUCKET_NOT_LOCKED",
+          "subject": "rec-6y",
+          "detail": "retention policy is not locked"
+        },
+        {
+          "code": "RETENTION_TOO_SHORT",
+          "subject": "rec-6y",
+          "detail": "retention none s, records need 189345600 s"
+        },
+        {
+          "code": "NO_PROJECT_LIEN",
+          "subject": "records-prj",
+          "detail": "project can be deleted with its buckets"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "D4",
+      "group": "detected",
+      "title": "an upload dropped after the producer numbered it",
+      "responses": [],
+      "findings": {
+        "MISSING": 1
+      },
+      "mustName": [
+        "ORD/d002/000117"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 599,
+        "NEVER_STORED": 1
+      },
+      "sample": [
+        {
+          "code": "MISSING",
+          "subject": "ORD/d002/000117",
+          "detail": "numbered by the producer, not in the bucket, no disposal logged"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "D5",
+      "group": "detected",
+      "title": "a record that was never numbered is added",
+      "responses": [
+        "OK"
+      ],
+      "findings": {
+        "INJECTED": 1
+      },
+      "mustName": [
+        "ORD/d004/000999"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 600,
+        "EXTRA": 1
+      },
+      "sample": [
+        {
+          "code": "INJECTED",
+          "subject": "ORD/d004/000999",
+          "detail": "sequence 999 is in no manifest for ORD"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "D6",
+      "group": "detected",
+      "title": "unlocked bucket: delete and replace, count unchanged",
+      "responses": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "findings": {
+        "BUCKET_NOT_LOCKED": 3,
+        "NO_PROJECT_LIEN": 2,
+        "RETENTION_TOO_SHORT": 1,
+        "ALTERED": 1,
+        "REPLACED": 1
+      },
+      "mustName": [
+        "COM/d001/000060"
+      ],
+      "outcomes": {
+        "lockOnly": "flagged",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 599,
+        "CHANGED": 1
+      },
+      "sample": [
+        {
+          "code": "BUCKET_NOT_LOCKED",
+          "subject": "rec-6y",
+          "detail": "retention policy is not locked"
+        },
+        {
+          "code": "NO_PROJECT_LIEN",
+          "subject": "records-prj",
+          "detail": "project can be deleted with its buckets"
+        },
+        {
+          "code": "BUCKET_NOT_LOCKED",
+          "subject": "rec-3y",
+          "detail": "retention policy is not locked"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "D7",
+      "group": "detected",
+      "title": "lien removed, records project deleted",
+      "responses": [
+        "OK",
+        "OK"
+      ],
+      "findings": {
+        "MISSING": 600
+      },
+      "mustName": [
+        "ORD/d000/000001",
+        "COM/d004/000200"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "DELETED_EARLY": 600
+      },
+      "sample": [
+        {
+          "code": "MISSING",
+          "subject": "CNF/d000/000001",
+          "detail": "numbered by the producer, not in the bucket, no disposal logged"
+        },
+        {
+          "code": "MISSING",
+          "subject": "CNF/d000/000002",
+          "detail": "numbered by the producer, not in the bucket, no disposal logged"
+        },
+        {
+          "code": "MISSING",
+          "subject": "CNF/d000/000003",
+          "detail": "numbered by the producer, not in the bucket, no disposal logged"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "H1",
+      "group": "holds",
+      "title": "three records on legal hold survive the retention sweep",
+      "responses": [
+        "OK",
+        "OK",
+        "OK",
+        "deleted 197",
+        "OBJECT_ON_HOLD"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 403,
+        "DELETED_ON_TIME": 197
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "H2",
+      "group": "holds",
+      "title": "hold on the register but never applied; the sweep deletes it",
+      "responses": [
+        "deleted 200"
+      ],
+      "findings": {
+        "DISPOSED_UNDER_HOLD": 1
+      },
+      "mustName": [
+        "COM/d000/000003"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 400,
+        "DELETED_ON_TIME": 199,
+        "DELETED_UNDER_HOLD": 1
+      },
+      "sample": [
+        {
+          "code": "DISPOSED_UNDER_HOLD",
+          "subject": "COM/d000/000003",
+          "detail": "deleted while on legal hold for MATTER-7"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "H3",
+      "group": "holds",
+      "title": "hold on the register but never applied, caught in time",
+      "responses": [],
+      "findings": {
+        "HOLD_NOT_APPLIED": 1
+      },
+      "mustName": [
+        "COM/d000/000003"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "silent",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 599,
+        "HOLD_MISSING": 1
+      },
+      "sample": [
+        {
+          "code": "HOLD_NOT_APPLIED",
+          "subject": "COM/d000/000003",
+          "detail": "on the register for MATTER-7 but no temporary hold is set"
+        }
+      ],
+      "asExpected": true
+    },
+    {
+      "id": "E1",
+      "group": "disposal",
+      "title": "3-year records deleted on time, every deletion logged",
+      "responses": [
+        "deleted 200"
+      ],
+      "findings": {},
+      "mustName": [],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "silent"
+      },
+      "truth": {
+        "INTACT": 400,
+        "DELETED_ON_TIME": 200
+      },
+      "sample": [],
+      "asExpected": true
+    },
+    {
+      "id": "E2",
+      "group": "disposal",
+      "title": "deleted on time, but notifications were off",
+      "responses": [
+        "deleted 200"
+      ],
+      "findings": {
+        "NOTIFICATIONS_OFF": 1,
+        "DISPOSED_UNLOGGED": 200
+      },
+      "mustName": [
+        "COM/d000/000001"
+      ],
+      "outcomes": {
+        "lockOnly": "silent",
+        "countOnly": "flagged",
+        "checksumOnly": "silent",
+        "verifier": "named"
+      },
+      "truth": {
+        "INTACT": 400,
+        "DELETED_ON_TIME": 200
+      },
+      "sample": [
+        {
+          "code": "NOTIFICATIONS_OFF",
+          "subject": "rec-3y",
+          "detail": "no index or disposition rows will be written"
+        },
+        {
+          "code": "DISPOSED_UNLOGGED",
+          "subject": "COM/d000/000001",
+          "detail": "absent after its retention ended, but no disposal was logged"
+        },
+        {
+          "code": "DISPOSED_UNLOGGED",
+          "subject": "COM/d000/000002",
+          "detail": "absent after its retention ended, but no disposal was logged"
+        }
+      ],
+      "asExpected": true
+    }
+  ],
+  "detection": {
+    "mustReport": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "H2",
+      "H3",
+      "E2"
+    ],
+    "lockOnly": {
+      "named": [],
+      "flaggedOnly": [
+        "D3",
+        "D6"
+      ],
+      "silent": [
+        "D1",
+        "D2",
+        "D4",
+        "D5",
+        "D7",
+        "H2",
+        "H3",
+        "E2"
+      ],
+      "falseAlarms": []
+    },
+    "countOnly": {
+      "named": [],
+      "flaggedOnly": [
+        "D3",
+        "D4",
+        "D5",
+        "D7",
+        "H2",
+        "E2"
+      ],
+      "silent": [
+        "D1",
+        "D2",
+        "D6",
+        "H3"
+      ],
+      "falseAlarms": [
+        "H1",
+        "E1"
+      ]
+    },
+    "checksumOnly": {
+      "named": [],
+      "flaggedOnly": [],
+      "silent": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "H2",
+        "H3",
+        "E2"
+      ],
+      "falseAlarms": []
+    },
+    "verifier": {
+      "named": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "H2",
+        "H3",
+        "E2"
+      ],
+      "flaggedOnly": [],
+      "silent": [],
+      "falseAlarms": []
+    }
+  },
+  "workedExample": {
+    "scenario": "D4",
+    "manifest": {
+      "firstSeq": 81,
+      "lastSeq": 120,
+      "count": 40
+    },
+    "objectsUnderPrefix": 39,
+    "storeRefusals": 0,
+    "findings": [
+      {
+        "code": "MISSING",
+        "subject": "ORD/d002/000117",
+        "detail": "numbered by the producer, not in the bucket, no disposal logged"
+      }
+    ]
+  }
+}

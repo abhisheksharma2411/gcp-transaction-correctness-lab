@@ -1,0 +1,16 @@
+{
+  "name": "tamper-evident-records",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A record store modelled on Cloud Storage retention, holds and Bucket Lock, with a completeness verifier that proves every numbered record is present, unchanged, or disposed of on time. Companion lab for Article 32.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/store.test.ts tests/verifier.test.ts tests/scenarios.test.ts tests/oracle.test.ts tests/controls.test.ts tests/cost.test.ts",
+    "report": "node scripts/report.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

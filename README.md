@@ -22,6 +22,7 @@ Part of **Production Systems on Google Cloud**.
 | [`pooled-account-subledger`](modules/pooled-account-subledger) | 25 — Whose Money Is in the Pooled Account? | A per-bank, per-owner daily three-way reconciliation names every planted break, and a sum-only check misses an offsetting pair |
 | [`iso20022-lossless-mapping`](modules/iso20022-lossless-mapping) | 29 — ISO 20022 Without Losing the Data | Every element of an ISO 20022 message either arrives intact in the mapped form or is recorded as lost, by kind, with the original kept; losing a must-carry element rejects the message, and a resubmission after a fix is judged again |
 | [`money-time-calendar`](modules/money-time-calendar) | 30 — Leap Days, Cut-Offs, and Holidays | Business dates are decided once from UTC instants with a versioned calendar, a daily job runs once per period across daylight-saving changes, and a seeded property suite finds five planted date bugs |
+| [`tamper-evident-records`](modules/tamper-evident-records) | 32 — Records a Regulator Can Trust | A completeness verifier names every planted loss, tamper and missed hold in a store modelled on locked Cloud Storage, where lock, count and checksum checks name none |
 
 Further modules are added as their articles are written. Each module is
 self-contained and exposes the same entry point:

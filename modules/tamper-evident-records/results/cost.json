@@ -1,0 +1,157 @@
+{
+  "label": "Illustrative example",
+  "pricesCheckedOn": "2026-12-01",
+  "region": "Iowa (us-central1), regional",
+  "pricePerGiBMonth": {
+    "STANDARD": 0.02,
+    "ARCHIVE": 0.0012
+  },
+  "dailyGiB": 20,
+  "table": [
+    {
+      "strategy": "S1",
+      "label": "Standard, one bucket locked at 6 years",
+      "byYear": [
+        {
+          "year": 1,
+          "heldGiB": 7305,
+          "monthlyUsd": 146.1
+        },
+        {
+          "year": 2,
+          "heldGiB": 14610,
+          "monthlyUsd": 292.2
+        },
+        {
+          "year": 3,
+          "heldGiB": 21915,
+          "monthlyUsd": 438.3
+        },
+        {
+          "year": 4,
+          "heldGiB": 29220,
+          "monthlyUsd": 584.4
+        },
+        {
+          "year": 5,
+          "heldGiB": 36525,
+          "monthlyUsd": 730.5
+        },
+        {
+          "year": 6,
+          "heldGiB": 43830,
+          "monthlyUsd": 876.6
+        },
+        {
+          "year": 7,
+          "heldGiB": 43830,
+          "monthlyUsd": 876.6
+        },
+        {
+          "year": 8,
+          "heldGiB": 43830,
+          "monthlyUsd": 876.6
+        }
+      ],
+      "eightYearUsd": 53034
+    },
+    {
+      "strategy": "S2",
+      "label": "Archive, one bucket locked at 6 years",
+      "byYear": [
+        {
+          "year": 1,
+          "heldGiB": 7305,
+          "monthlyUsd": 8.77
+        },
+        {
+          "year": 2,
+          "heldGiB": 14610,
+          "monthlyUsd": 17.53
+        },
+        {
+          "year": 3,
+          "heldGiB": 21915,
+          "monthlyUsd": 26.3
+        },
+        {
+          "year": 4,
+          "heldGiB": 29220,
+          "monthlyUsd": 35.06
+        },
+        {
+          "year": 5,
+          "heldGiB": 36525,
+          "monthlyUsd": 43.83
+        },
+        {
+          "year": 6,
+          "heldGiB": 43830,
+          "monthlyUsd": 52.6
+        },
+        {
+          "year": 7,
+          "heldGiB": 43830,
+          "monthlyUsd": 52.6
+        },
+        {
+          "year": 8,
+          "heldGiB": 43830,
+          "monthlyUsd": 52.6
+        }
+      ],
+      "eightYearUsd": 3182
+    },
+    {
+      "strategy": "S3",
+      "label": "Archive, split: 3-year and 6-year buckets",
+      "byYear": [
+        {
+          "year": 1,
+          "heldGiB": 7305,
+          "monthlyUsd": 8.77
+        },
+        {
+          "year": 2,
+          "heldGiB": 14610,
+          "monthlyUsd": 17.53
+        },
+        {
+          "year": 3,
+          "heldGiB": 21915,
+          "monthlyUsd": 26.3
+        },
+        {
+          "year": 4,
+          "heldGiB": 25568,
+          "monthlyUsd": 30.68
+        },
+        {
+          "year": 5,
+          "heldGiB": 29220,
+          "monthlyUsd": 35.06
+        },
+        {
+          "year": 6,
+          "heldGiB": 32873,
+          "monthlyUsd": 39.45
+        },
+        {
+          "year": 7,
+          "heldGiB": 32873,
+          "monthlyUsd": 39.45
+        },
+        {
+          "year": 8,
+          "heldGiB": 32873,
+          "monthlyUsd": 39.45
+        }
+      ],
+      "eightYearUsd": 2623
+    }
+  ],
+  "retrievalExample": {
+    "gib": 600,
+    "archiveRetrievalUsd": 30
+  }
+}
